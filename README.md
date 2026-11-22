@@ -12,7 +12,7 @@ BahaPredict: Building an Automated Regional Weather Data Pipeline in the Philipp
 
 # 1. Research Question
 
-Which Philippine regions experience the highest frequency of extreme daily rainfall events, and during which months do periods of elevated rainfall historically occur that may contribute to increased localized flood risk?
+Which Philippine regions experience the highest frequency of extreme daily rainfall events, and during which months do periods of elevated rainfall occur during the January–October 2026 reporting period that may contribute to increased localized flood risk?
 
 # 2. Stakeholders
 
@@ -485,7 +485,8 @@ BahaPredict/
 ├── scripts/
 │   ├── ingest.py
 │   ├── transform.py
-│   └── run_queries.py
+│   ├── run_queries.py
+│   └── run_pipeline.py
 │
 ├── sql/
 │   └── business_questions.sql
@@ -510,7 +511,8 @@ BahaPredict/
 │       ├── 05_mean_vs_median_rainfall.png
 │       ├── 06_rainfall_category_composition.png
 │       ├── 07_monthly_total_rainfall.png
-│       └── 08_monthly_extreme_rainfall.png
+│       ├── 08_monthly_extreme_rainfall.png
+│       └── 09_wet_day_rainfall_distribution_by_location.png
 │
 ├── dashboard/
 ├── requirements.txt
@@ -649,10 +651,11 @@ The BahaPredict project has completed the initial data engineering pipeline, exp
 - Compared total rainfall across locations.
 - Generated three initial visualizations and documented key findings.
 
+
 **M5 — Rainfall Distribution and Stakeholder Analysis**
-- **M5.1:** Calculated descriptive statistics and analyzed rainfall distributions.
+- **M5.1:** Calculated descriptive statistics and analyzed all-day and wet-day rainfall distributions, including median quartiles, and interquartile range (IQR).
 - **M5.2:** Segmented rainfall observations into project-defined rainfall categories.
-- **M5.3:** Developed location-level and monthly stakeholder KPIs.
+- **M5.3:** Developed location-level and monthly stakeholder KPIs and documented their definitions and calculation methodology.
 - **M5.4:** Prepared a stakeholder brief summarizing findings, operational implications, recommendations, and limitations.
 
 ### Current Dataset Status
