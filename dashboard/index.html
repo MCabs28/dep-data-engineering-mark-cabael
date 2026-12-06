@@ -1,102 +1,1074 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My DEP Project</title>
+  <meta name="description" content="BahaPredict analyzes daily rainfall observations across 17 representative Philippine locations using an automated data pipeline." />
+  <title>BahaPredict | Philippine Rainfall Analytics</title>
+
   <style>
+    :root {
+      --navy: #102a43;
+      --blue: #1769aa;
+      --blue-light: #eaf3fb;
+      --cyan: #25a5c5;
+      --ink: #243b53;
+      --muted: #627d98;
+      --surface: #ffffff;
+      --background: #f4f7fb;
+      --border: #e3eaf1;
+      --green: #218568;
+      --shadow: 0 8px 28px rgba(16, 42, 67, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 85px;
+    }
+
     body {
-      font-family: system-ui, sans-serif;
-      max-width: 860px;
-      margin: 2rem auto;
-      padding: 0 1.5rem;
-      color: #1a1a1a;
-      line-height: 1.6;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--background);
+      color: var(--ink);
+      line-height: 1.65;
     }
-    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
-    .subtitle { color: #555; margin-bottom: 2rem; }
-    section { margin-bottom: 2.5rem; }
-    h2 { font-size: 1.2rem; border-bottom: 2px solid #e5e5e5; padding-bottom: 0.4rem; }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem;
-      margin-top: 1rem;
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
     }
-    .kpi-card {
-      background: #f5f5f5;
-      border-radius: 8px;
-      padding: 1rem;
-      text-align: center;
+
+    a:hover {
+      text-decoration: underline;
     }
-    .kpi-value { font-size: 1.8rem; font-weight: 700; }
-    .kpi-label { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
-    .chart-placeholder {
-      background: #f0f0f0;
-      border-radius: 8px;
-      height: 240px;
+
+    .container {
+      width: min(1160px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-inner {
+      min-height: 68px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: #999;
-      font-size: 0.9rem;
-      margin-top: 1rem;
+      justify-content: space-between;
+      gap: 24px;
     }
-    footer { font-size: 0.8rem; color: #999; margin-top: 3rem; }
+
+    .brand {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    /* Hero */
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(37, 165, 197, 0.22), transparent 30%),
+        linear-gradient(120deg, #102a43, #145da0);
+      color: white;
+      padding: 76px 0 72px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: #a9d9ed;
+      font-size: 0.76rem;
+      font-weight: 750;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 14px 0;
+      font-size: clamp(2.5rem, 6vw, 4.2rem);
+      line-height: 1.08;
+      letter-spacing: -2px;
+    }
+
+    .hero-description {
+      max-width: 720px;
+      color: #d9eaf7;
+      font-size: 1.08rem;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-tag {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.09);
+      color: #f0f8ff;
+      padding: 7px 12px;
+      border-radius: 30px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Main content */
+
+    main {
+      padding: 48px 0 70px;
+    }
+
+    .section {
+      margin-bottom: 58px;
+    }
+
+    .section-heading {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      color: var(--blue);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+    }
+
+    h2 {
+      color: var(--navy);
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
+      line-height: 1.25;
+      letter-spacing: -0.6px;
+      margin: 5px 0 8px;
+    }
+
+    .section-description {
+      color: var(--muted);
+      max-width: 780px;
+      margin: 0;
+      font-size: 0.94rem;
+    }
+
+    /* KPI cards */
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+
+    .kpi-value {
+      color: var(--navy);
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 10px 0 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .kpi-detail {
+      color: var(--muted);
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    .kpi-accent {
+      width: 34px;
+      height: 4px;
+      border-radius: 5px;
+      background: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    /* Charts */
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .chart-card h3 {
+      margin: 0 0 5px;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .chart-card p {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin: 0 0 15px;
+    }
+
+    .chart-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 7px;
+    }
+
+    .chart-wide {
+      grid-column: 1 / -1;
+    }
+
+    .chart-note {
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+      padding-top: 11px;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+
+    /* Insight cards */
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .insight-number {
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    .insight-card h3 {
+      color: var(--navy);
+      font-size: 1rem;
+      margin: 8px 0;
+    }
+
+    .insight-card p {
+      color: var(--muted);
+      font-size: 0.87rem;
+      margin: 0;
+    }
+
+    /* Table */
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      font-size: 0.87rem;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f7fafd;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td strong {
+      color: var(--navy);
+    }
+
+    .rank {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    /* Methodology */
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 21px;
+    }
+
+    .method-card h3 {
+      margin: 0 0 8px;
+      font-size: 0.98rem;
+      color: var(--navy);
+    }
+
+    .method-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .pipeline-step {
+      background: var(--blue-light);
+      border: 1px solid #d7e8f6;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .pipeline-step span {
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .pipeline-step h3 {
+      color: var(--navy);
+      font-size: 0.9rem;
+      margin: 5px 0;
+    }
+
+    .pipeline-step p {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin: 0;
+    }
+
+    .scope-note {
+      background: #fff9e9;
+      border: 1px solid #f0dfb3;
+      border-left: 4px solid #d6a43b;
+      border-radius: 10px;
+      padding: 18px 20px;
+      color: #66532a;
+      font-size: 0.86rem;
+      margin-top: 20px;
+    }
+
+    .scope-note strong {
+      color: #493916;
+    }
+
+    /* Footer */
+
+    footer {
+      background: var(--navy);
+      color: #d9eaf7;
+      padding: 35px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    footer p {
+      margin: 4px 0;
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: #8dd8f0;
+    }
+
+    /* Responsive layouts */
+
+    @media (max-width: 900px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .pipeline {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        width: min(100% - 28px, 1160px);
+      }
+
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+        padding: 13px 0;
+      }
+
+      .nav-links {
+        gap: 15px;
+      }
+
+      .nav-links a {
+        font-size: 0.76rem;
+      }
+
+      .hero {
+        padding: 55px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      main {
+        padding-top: 34px;
+      }
+
+      .chart-grid,
+      .insight-grid,
+      .method-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-wide {
+        grid-column: auto;
+      }
+
+      .chart-card {
+        padding: 14px;
+      }
+
+      .kpi-card {
+        padding: 16px;
+      }
+
+      .kpi-value {
+        font-size: 1.7rem;
+      }
+
+      .section {
+        margin-bottom: 43px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
+
 <body>
 
-  <h1><!-- Replace: Your Project Title --></h1>
-  <p class="subtitle"><!-- Replace: One-sentence description of what this project measures or predicts --></p>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#home">Baha<span>Predict</span></a>
 
-  <section>
-    <h2>Key Numbers</h2>
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-value"><!-- value --></div>
-        <div class="kpi-label"><!-- KPI 1 label --></div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-value"><!-- value --></div>
-        <div class="kpi-label"><!-- KPI 2 label --></div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-value"><!-- value --></div>
-        <div class="kpi-label"><!-- KPI 3 label --></div>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#regional">Regional</a>
+        <a href="#monthly">Monthly</a>
+        <a href="#findings">Findings</a>
+        <a href="#methodology">Methodology</a>
       </div>
     </div>
-  </section>
+  </nav>
 
-  <section>
-    <h2><!-- Replace: Chart or Analysis Title --></h2>
-    <!--
-      Replace this placeholder with an actual chart.
-      Options:
-        - <img> tag pointing to a saved chart in output/figures/
-        - Inline Chart.js or Plotly script
-        - A table of results
-    -->
-    <div class="chart-placeholder">[ Replace with your chart or table ]</div>
-  </section>
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">DEP · Data Engineering Cohort 1 · 2026</div>
 
-  <section>
-    <h2>Key Findings</h2>
-    <ul>
-      <li><!-- Finding 1 --></li>
-      <li><!-- Finding 2 --></li>
-      <li><!-- Finding 3 --></li>
-    </ul>
-  </section>
+        <h1>BahaPredict</h1>
 
-  <section>
-    <h2>Data Source</h2>
-    <p><!-- Describe your data source: name, URL, date range, format --></p>
-  </section>
+        <p class="hero-description">
+          Building an Automated Regional Weather Data Pipeline
+          in the Philippines. An exploratory analysis of daily rainfall,
+          extreme rainfall frequency, and monthly rainfall patterns
+          across 17 representative locations.
+        </p>
+
+        <div class="hero-meta">
+          <span class="hero-tag">Historical rainfall analysis</span>
+          <span class="hero-tag">January – October 2026</span>
+          <span class="hero-tag">17 representative locations</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- OVERVIEW -->
+
+    <section class="section" id="overview">
+      <div class="section-heading">
+        <div class="section-kicker">Dataset at a glance</div>
+        <h2>Project Overview</h2>
+        <p class="section-description">
+          BahaPredict collects, transforms, validates, and analyzes
+          historical daily precipitation observations using an automated
+          weather data pipeline.
+        </p>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-accent"></div>
+          <div class="kpi-label">Total observations</div>
+          <div class="kpi-value">5,168</div>
+          <div class="kpi-detail">
+            Daily rainfall records across the selected locations
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-accent"></div>
+          <div class="kpi-label">Representative locations</div>
+          <div class="kpi-value">17</div>
+          <div class="kpi-detail">
+            One selected coordinate for each Philippine region
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-accent"></div>
+          <div class="kpi-label">Extreme rainfall days</div>
+          <div class="kpi-value">54</div>
+          <div class="kpi-detail">
+            Daily precipitation greater than or equal to 50 mm
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-accent"></div>
+          <div class="kpi-label">Total recorded rainfall</div>
+          <div class="kpi-value">32,684 mm</div>
+          <div class="kpi-detail">
+            Sum of daily precipitation across all observations
+          </div>
+        </article>
+      </div>
+
+      <div style="margin-top:16px;color:var(--muted);font-size:0.78rem;">
+        Coverage: January 1 – October 31, 2026 ·
+        304 daily observations per location ·
+        Asia/Manila timezone
+      </div>
+    </section>
+
+    <!-- REGIONAL ANALYSIS -->
+
+    <section class="section" id="regional">
+      <div class="section-heading">
+        <div class="section-kicker">Location comparison</div>
+        <h2>Regional Rainfall Analysis</h2>
+        <p class="section-description">
+          These visualizations compare rainfall totals, extreme rainfall
+          frequency, and daily rainfall distributions at the 17 selected
+          representative coordinates.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+
+        <article class="chart-card">
+          <h3>Extreme Rainfall Days by Location</h3>
+          <p>Number of daily observations reaching the 50 mm threshold.</p>
+          <img src="../output/figures/01_extreme_rainfall_days.png"
+               alt="Extreme rainfall days by representative location"
+               loading="lazy" />
+          <div class="chart-note">
+            Baguio and San Fernando, La Union recorded the highest
+            observed counts.
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Total Rainfall by Location</h3>
+          <p>Cumulative precipitation measured in millimeters.</p>
+          <img src="../output/figures/03_total_rainfall_by_location.png"
+               alt="Total rainfall by representative location"
+               loading="lazy" />
+          <div class="chart-note">
+            Compares cumulative rainfall over the same observation period.
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Daily Rainfall Distribution</h3>
+          <p>Distribution and spread of daily precipitation by location.</p>
+          <img src="../output/figures/04_rainfall_distribution_by_location.png"
+               alt="Daily rainfall distribution by location"
+               loading="lazy" />
+          <div class="chart-note">
+            Shows variation in observed daily rainfall, including
+            unusually high values.
+          </div>
+        </article>
+
+        <article class="chart-card">
+          <h3>Mean vs. Median Rainfall</h3>
+          <p>Comparison of average and median daily rainfall.</p>
+          <img src="../output/figures/05_mean_vs_median_rainfall.png"
+               alt="Mean versus median rainfall by location"
+               loading="lazy" />
+          <div class="chart-note">
+            Differences between mean and median can help indicate
+            the influence of high-rainfall observations.
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REGIONAL LEADERBOARD -->
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-kicker">Highest observed counts</div>
+        <h2>Extreme Rainfall Highlights</h2>
+        <p class="section-description">
+          Locations with the highest recorded number of extreme
+          rainfall days in the analyzed dataset.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Representative location</th>
+              <th>Region</th>
+              <th>Extreme rainfall days</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rank">01</td>
+              <td><strong>Baguio City</strong></td>
+              <td>CAR</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td class="rank">02</td>
+              <td><strong>San Fernando, La Union</strong></td>
+              <td>Region I</td>
+              <td>12</td>
+            </tr>
+            <tr>
+              <td class="rank">03</td>
+              <td><strong>Tacloban</strong></td>
+              <td>Region VIII</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td class="rank">04</td>
+              <td><strong>Calapan</strong></td>
+              <td>MIMAROPA</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td class="rank">04</td>
+              <td><strong>Davao City</strong></td>
+              <td>Region XI</td>
+              <td>3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- MONTHLY ANALYSIS -->
+
+    <section class="section" id="monthly">
+      <div class="section-heading">
+        <div class="section-kicker">Time-based analysis</div>
+        <h2>Monthly Rainfall Trends</h2>
+        <p class="section-description">
+          Monthly visualizations help identify periods with elevated
+          precipitation and a greater frequency of extreme rainfall
+          observations across the selected locations.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+
+        <article class="chart-card">
+          <h3>Average Rainfall by Month</h3>
+          <p>Average daily precipitation grouped by calendar month.</p>
+          <img src="../output/figures/02_average_rainfall_by_month.png"
+               alt="Average daily rainfall by month"
+               loading="lazy" />
+        </article>
+
+        <article class="chart-card">
+          <h3>Monthly Total Rainfall</h3>
+          <p>Cumulative precipitation recorded in each month.</p>
+          <img src="../output/figures/07_monthly_total_rainfall.png"
+               alt="Monthly total rainfall"
+               loading="lazy" />
+        </article>
+
+        <article class="chart-card">
+          <h3>Monthly Extreme Rainfall Days</h3>
+          <p>Count of daily observations reaching the extreme threshold.</p>
+          <img src="../output/figures/08_monthly_extreme_rainfall.png"
+               alt="Monthly extreme rainfall day counts"
+               loading="lazy" />
+        </article>
+
+        <article class="chart-card">
+          <h3>Wet-Day Rainfall Distribution</h3>
+          <p>Distribution of rainfall observations on wet days by location.</p>
+          <img src="../output/figures/09_wet_day_rainfall_distribution_by_location.png"
+               alt="Wet day rainfall distribution by location"
+               loading="lazy" />
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-kicker">Observation classification</div>
+        <h2>Rainfall Category Composition</h2>
+        <p class="section-description">
+          Distribution of observations across the rainfall categories
+          used in the project analysis.
+        </p>
+      </div>
+
+      <div class="chart-grid">
+        <article class="chart-card chart-wide">
+          <h3>Rainfall Category Distribution</h3>
+          <p>Number of observations assigned to each category.</p>
+          <img src="../output/figures/06_rainfall_category_composition.png"
+               alt="Rainfall category composition"
+               loading="lazy" />
+          <div class="chart-note">
+            Categories shown: No rainfall, Low, Moderate, High, and Extreme.
+            Extreme rainfall is defined separately using the project's
+            50 mm daily threshold.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FINDINGS -->
+
+    <section class="section" id="findings">
+      <div class="section-heading">
+        <div class="section-kicker">Analysis summary</div>
+        <h2>Key Findings</h2>
+        <p class="section-description">
+          Selected findings from the January–October 2026 dataset.
+        </p>
+      </div>
+
+      <div class="insight-grid">
+
+        <article class="insight-card">
+          <div class="insight-number">FINDING 01</div>
+          <h3>Baguio recorded the most extreme rainfall days</h3>
+          <p>
+            Baguio City in CAR recorded 15 extreme rainfall days,
+            the highest count among the 17 representative locations.
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-number">FINDING 02</div>
+          <h3>San Fernando, La Union ranked second</h3>
+          <p>
+            The Region I representative location recorded 12 extreme
+            rainfall days during the observation period.
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-number">FINDING 03</div>
+          <h3>August had the highest monthly average</h3>
+          <p>
+            August recorded an average daily rainfall of approximately
+            12.15 mm across the dataset, followed by July at 9.13 mm.
+          </p>
+        </article>
+
+        <article class="insight-card">
+          <div class="insight-number">FINDING 04</div>
+          <h3>August also had the highest monthly total</h3>
+          <p>
+            The dataset recorded approximately 6,402.9 mm of total
+            rainfall in August, including 27 extreme rainfall days.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- KPI DEFINITIONS -->
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="section-kicker">Measurement definitions</div>
+        <h2>How the KPIs Are Calculated</h2>
+        <p class="section-description">
+          Definitions of the primary indicators used to summarize
+          rainfall observations.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Calculation</th>
+              <th>Unit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Total rainfall</strong></td>
+              <td>Sum of daily precipitation observations</td>
+              <td>Millimeters (mm)</td>
+            </tr>
+            <tr>
+              <td><strong>Extreme rainfall days</strong></td>
+              <td>Count of days with precipitation ≥ 50 mm</td>
+              <td>Days</td>
+            </tr>
+            <tr>
+              <td><strong>Average rainfall by month</strong></td>
+              <td>Mean daily precipitation grouped by month</td>
+              <td>mm/day</td>
+            </tr>
+            <tr>
+              <td><strong>Monthly total rainfall</strong></td>
+              <td>Sum of daily precipitation grouped by month</td>
+              <td>Millimeters (mm)</td>
+            </tr>
+            <tr>
+              <td><strong>Rainfall category distribution</strong></td>
+              <td>Count of observations assigned to each category</td>
+              <td>Observations</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+
+    <section class="section" id="methodology">
+      <div class="section-heading">
+        <div class="section-kicker">Technical overview</div>
+        <h2>Data and Methodology</h2>
+        <p class="section-description">
+          The project uses a repeatable workflow to obtain, prepare,
+          validate, and analyze historical rainfall observations.
+        </p>
+      </div>
+
+      <div class="method-grid">
+
+        <article class="method-card">
+          <h3>Data Source</h3>
+          <p>
+            Open-Meteo Historical Weather API
+            (<a href="https://open-meteo.com/en/docs/historical-weather-api"
+                target="_blank" rel="noopener noreferrer">API documentation</a>).
+            The primary daily variable used is precipitation_sum.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <h3>Observation Coverage</h3>
+          <p>
+            January 1 to October 31, 2026, covering 17 representative
+            coordinates, with 304 daily observations per location.
+            All dates are interpreted in Asia/Manila timezone.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <h3>Data Transformation</h3>
+          <p>
+            Raw API responses are transformed into a cleaned rainfall
+            dataset. Date and coordinate fields are used to identify
+            observations and validate records.
+          </p>
+        </article>
+
+        <article class="method-card">
+          <h3>Data Quality</h3>
+          <p>
+            The latest project validation reported no missing rainfall
+            values, negative precipitation values, or duplicate
+            date-coordinate records in the processed dataset.
+          </p>
+        </article>
+
+      </div>
+
+      <h3 style="color:var(--navy);margin:28px 0 8px;">
+        Pipeline Workflow
+      </h3>
+
+      <div class="pipeline">
+
+        <article class="pipeline-step">
+          <span>STEP 01</span>
+          <h3>Ingestion</h3>
+          <p>Retrieve historical daily rainfall data from the API.</p>
+        </article>
+
+        <article class="pipeline-step">
+          <span>STEP 02</span>
+          <h3>Transformation</h3>
+          <p>Clean, structure, and validate rainfall observations.</p>
+        </article>
+
+        <article class="pipeline-step">
+          <span>STEP 03</span>
+          <h3>Analysis</h3>
+          <p>Calculate rainfall indicators and answer project questions.</p>
+        </article>
+
+        <article class="pipeline-step">
+          <span>STEP 04</span>
+          <h3>Reporting</h3>
+          <p>Generate analytical outputs, charts, and stakeholder reports.</p>
+        </article>
+
+      </div>
+
+      <div class="scope-note">
+        <strong>Important scope limitation:</strong>
+        This project analyzes one representative coordinate per Philippine
+        region. It does not represent complete rainfall coverage for every
+        region, forecast future weather, or directly predict flooding.
+        The 50 mm threshold is the project's analytical definition of
+        an extreme rainfall day.
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    Built by <!-- Your Name --> &middot; DEP Data Engineering Open Track 2026 &middot;
-    <a href="https://github.com/<!-- your-username/your-repo -->">GitHub Repo</a>
+    <div class="container footer-inner">
+      <div>
+        <strong>BahaPredict</strong>
+        <p>DEP Data Engineering Cohort 1 · 2026</p>
+        <p>Built by Mark Cabael</p>
+      </div>
+
+      <div>
+        <p>
+          <a href="https://github.com/YOUR_USERNAME/YOUR_REPOSITORY"
+             target="_blank" rel="noopener noreferrer">
+            View source code on GitHub
+          </a>
+        </p>
+        <p>Philippine Regional Rainfall Data Pipeline</p>
+      </div>
+    </div>
   </footer>
 
 </body>

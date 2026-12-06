@@ -622,7 +622,50 @@ This script runs the following steps:
 
 
 
-## 16. Repository Status
+## 16. Project Dashboard
+
+BahaPredict includes a responsive web-based dashboard that presents the project's rainfall analysis results, key performance indicators, regional comparisons, monthly trends, and analytical findings.
+
+### Dashboard Access
+
+- **Live Dashboard:** https://mcabs28.github.io/dep-data-engineering-mark-cabael/dashboard/
+- **GitHub Repository:** https://github.com/MCabs28/dep-data-engineering-mark-cabael
+
+### Dashboard Features
+
+- **Project Overview:** Summary of the dataset, reporting period, and key rainfall metrics.
+- **Regional Rainfall Analysis:** Comparison of extreme rainfall frequency, total rainfall, and daily rainfall distributions across 17 representative locations.
+- **Monthly Rainfall Trends:** Monthly average rainfall, total precipitation, and extreme rainfall frequency.
+- **Rainfall Categories:** Distribution of observations across the project's rainfall categories.
+- **Key Findings:** Summary of the main observations from the M5 analysis.
+- **Methodology:** Data source, pipeline workflow, KPI definitions, data quality, and project limitations.
+
+### Run the Dashboard Locally
+
+From the project root directory, start Python's built-in HTTP server:
+
+```bash
+python -m http.server 8000
+```
+
+Open the dashboard in your browser:
+
+```text
+http://localhost:8000/dashboard/
+```
+
+The dashboard uses existing visualization images stored in `output/figures/`.
+
+Press `Control + C` in the terminal to stop the local server.
+
+### Deployment
+
+The dashboard is deployed as a static website using GitHub Pages.
+
+The published dashboard is accessible through the live dashboard URL provided above.
+
+
+## 17. Repository Status
 
 The BahaPredict project has completed the initial data engineering pipeline, exploratory analysis, and stakeholder-focused rainfall analysis milestones.
 
@@ -658,6 +701,15 @@ The BahaPredict project has completed the initial data engineering pipeline, exp
 - **M5.3:** Developed location-level and monthly stakeholder KPIs and documented their definitions and calculation methodology.
 - **M5.4:** Prepared a stakeholder brief summarizing findings, operational implications, recommendations, and limitations.
 
+
+**M6 — Live Deployment**
+- Developed a responsive web-based dashboard presenting BahaPredict's rainfall analysis and M5 findings.
+- Integrated existing rainfall visualizations, key performance indicators, and regional and monthly analysis.
+- Documented the dashboard's methodology, data source, KPI definitions, and project limitations.
+- Deployed the dashboard using GitHub Pages.
+- Added the public dashboard URL to the project README.
+- Verified dashboard accessibility, navigation, and visualization assets.
+
 ### Current Dataset Status
 
 - Reporting period: January 1 – October 31, 2026
@@ -672,4 +724,3 @@ The BahaPredict project has completed the initial data engineering pipeline, exp
 
 The project follows a descriptive and stakeholder-focused analytical approach rather than developing a predictive machine learning model.
 This approach is appropriate for the current dataset because its temporal coverage and geographic representation are limited.
-
