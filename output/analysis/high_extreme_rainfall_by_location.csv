@@ -1,18 +1,18 @@
-region,location,High,Extreme,high_extreme_total
-Region IX (Zamboanga Peninsula),Pagadian City,106,0,106
-CAR,Baguio City,83,15,98
-Region XI (Davao Region),Davao City,95,3,98
-Region XII (SOCCSKSARGEN),Koronadal City,87,1,88
-Region X (Northern Mindanao),Cagayan de Oro,79,2,81
-Region VI (Western Visayas),Iloilo City,79,2,81
-Region VIII (Eastern Visayas),Tacloban City,74,4,78
-BARMM,Cotabato City,76,2,78
-Region VII (Central Visayas),Cebu City,75,2,77
-NCR,Manila,69,1,70
-MIMAROPA,Calapan City,66,3,69
-Region III (Central Luzon),"City of San Fernando, Pampanga",66,2,68
-Region V (Bicol),Legazpi City,58,2,60
-Region I (Ilocos),"San Fernando, La Union",48,12,60
-Region IV-A (CALABARZON),Calamba City,57,0,57
-Region XIII (Caraga),Butuan City,52,2,54
-Region II (Cagayan Valley),Tuguegarao City,40,1,41
+region,location,High,Extreme,High_and_Extreme,High_Extreme_Percentage
+Region IX (Zamboanga Peninsula),Pagadian City,106,0,106,34.868421052631575
+Region XI (Davao Region),Davao City,95,3,98,32.23684210526316
+CAR,Baguio City,83,15,98,32.23684210526316
+Region XII (SOCCSKSARGEN),Koronadal City,87,1,88,28.947368421052634
+Region VI (Western Visayas),Iloilo City,79,2,81,26.644736842105267
+Region X (Northern Mindanao),Cagayan de Oro,79,2,81,26.644736842105267
+Region VIII (Eastern Visayas),Tacloban City,74,4,78,25.657894736842106
+BARMM,Cotabato City,76,2,78,25.657894736842106
+Region VII (Central Visayas),Cebu City,75,2,77,25.32894736842105
+NCR,Manila,69,1,70,23.026315789473685
+MIMAROPA,Calapan City,66,3,69,22.697368421052634
+Region III (Central Luzon),"City of San Fernando, Pampanga",66,2,68,22.36842105263158
+Region I (Ilocos),"San Fernando, La Union",48,12,60,19.736842105263158
+Region V (Bicol),Legazpi City,58,2,60,19.736842105263158
+Region IV-A (CALABARZON),Calamba City,57,0,57,18.75
+Region XIII (Caraga),Butuan City,52,2,54,17.763157894736842
+Region II (Cagayan Valley),Tuguegarao City,40,1,41,13.486842105263158

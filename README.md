@@ -4,7 +4,7 @@
 
 Mark Cabael
 
-# Milestone M5 Submission
+# Milestone M6 Submission
 
 ## Project Title
 
@@ -665,7 +665,54 @@ The dashboard is deployed as a static website using GitHub Pages.
 The published dashboard is accessible through the live dashboard URL provided above.
 
 
-## 17. Repository Status
+
+## 17. Project Demo Script (5–10 Minutes)
+
+This outline provides a walkthrough of the BahaPredict project, covering its objectives, data pipeline, rainfall analysis, stakeholder insights, and dashboard.
+
+### 1. Project Introduction (1 minute)
+- Introduce BahaPredict: Building an Automated Regional Weather Data Pipeline in the Philippines.
+- Explain the project's objective: to analyze extreme daily rainfall frequency and identify months with elevated rainfall across representative Philippine locations.
+- Identify the intended stakeholders, including LGUs, Local Disaster Risk Reduction and Management Offices (LDRRMOs), and regional planning offices.
+
+### 2. Data Source and Project Scope (1 minute)
+- Introduce the Open-Meteo Historical Weather API as the primary data source.
+- Explain that the project covers 17 representative locations across the Philippines.
+- Present the reporting period: January 1 to October 31, 2026.
+- Clarify that the dataset represents selected coordinates, not complete regional rainfall coverage.
+
+### 3. Data Engineering Pipeline (2 minutes)
+- Walk through the project repository structure.
+- Explain how `scripts/ingest.py` retrieves daily precipitation data.
+- Show how raw API responses and metadata are stored in `data/raw/`.
+- Explain how `scripts/transform.py` cleans and validates the rainfall observations.
+- Demonstrate how DuckDB and SQL are used to answer the project's business questions.
+- Mention that `scripts/run_pipeline.py` runs the main pipeline stages.
+
+### 4. Rainfall Analysis and Findings (2 minutes)
+- Present the M4 and M5 analysis notebooks.
+- Explain the extreme rainfall threshold of 50 mm or more per day.
+- Highlight the 54 extreme rainfall observations.
+- Show the locations with the highest extreme rainfall frequency:
+  - Baguio/CAR: 15 days
+  - San Fernando, La Union/Region I: 12 days
+- Highlight August as the month with the highest total rainfall and extreme rainfall frequency.
+- Briefly explain rainfall categories, descriptive statistics, and stakeholder KPIs.
+
+### 5. Dashboard Walkthrough (1–2 minutes)
+- Open the publicly deployed BahaPredict dashboard.
+- Show the key performance indicators and rainfall visualizations.
+- Demonstrate the regional and monthly rainfall findings.
+- Explain how the dashboard presents the analysis in a format that stakeholders can understand.
+
+### 6. Limitations and Conclusion (1 minute)
+- Explain that the project is descriptive and does not predict future rainfall or flooding.
+- Clarify that one representative coordinate is used for each region.
+- Summarize how the pipeline transforms historical weather data into stakeholder-oriented insights.
+- Conclude by discussing how the project could be expanded with more locations and longer historical coverage.
+
+
+## 18. Repository Status
 
 The BahaPredict project has completed the initial data engineering pipeline, exploratory analysis, and stakeholder-focused rainfall analysis milestones.
 
