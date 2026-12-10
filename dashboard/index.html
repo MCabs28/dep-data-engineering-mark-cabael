@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,11 +41,12 @@
 
     a {
       color: var(--blue);
-      text-decoration: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     a:hover {
-      text-decoration: underline;
+      text-decoration-thickness: 2px;
     }
 
     .container {
@@ -78,6 +78,8 @@
       font-weight: 800;
       font-size: 1.1rem;
       letter-spacing: -0.5px;
+      text-decoration: none;
+      white-space: nowrap;
     }
 
     .brand span {
@@ -86,19 +88,50 @@
 
     .nav-links {
       display: flex;
-      flex-wrap: wrap;
       gap: 24px;
       align-items: center;
     }
 
     .nav-links a {
+      position: relative;
       color: var(--muted);
       font-size: 0.86rem;
       font-weight: 600;
+      text-decoration: none;
+      padding: 8px 0;
+      transition: color 0.2s ease;
     }
 
-    .nav-links a:hover {
+    .nav-links a:hover,
+    .nav-links a.active {
       color: var(--blue);
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      color: var(--navy);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .nav-toggle:hover {
+      background: var(--blue-light);
     }
 
     /* Hero */
@@ -485,18 +518,42 @@
       }
 
       .nav-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 8px;
-        padding: 13px 0;
+        min-height: 65px;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .nav-toggle {
+        display: block;
+        margin-left: auto;
       }
 
       .nav-links {
-        gap: 15px;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 0;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .nav-links.open {
+        display: flex;
       }
 
       .nav-links a {
-        font-size: 0.76rem;
+        font-size: 0.88rem;
+        padding: 11px 8px;
+      }
+
+      .nav-links a.active::after {
+        width: 3px;
+        height: 70%;
+        top: 15%;
+        bottom: auto;
+        left: 0;
       }
 
       .hero {
@@ -552,12 +609,23 @@
 
 <body>
 
-  <nav class="navbar">
+  <nav class="navbar" aria-label="Main navigation">
     <div class="container nav-inner">
       <a class="brand" href="#home">Baha<span>Predict</span></a>
 
-      <div class="nav-links">
-        <a href="#overview">Overview</a>
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        ☰
+      </button>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#overview" class="active" aria-current="location">Overview</a>
         <a href="#regional">Regional</a>
         <a href="#monthly">Monthly</a>
         <a href="#findings">Findings</a>
@@ -1061,7 +1129,7 @@
 
       <div>
         <p>
-          <a href="https://github.com/YOUR_USERNAME/YOUR_REPOSITORY"
+          <a href="https://github.com/MCabs28/dep-data-engineering-mark-cabael"
              target="_blank" rel="noopener noreferrer">
             View source code on GitHub
           </a>
@@ -1070,6 +1138,87 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+    const navItems = Array.from(document.querySelectorAll(".nav-links a"));
+    const sections = Array.from(
+      document.querySelectorAll(
+        "#overview, #regional, #monthly, #findings, #methodology"
+      )
+    );
+
+    // Open and close the mobile navigation menu.
+    navToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+      navToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+      navToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    // Close the mobile menu after a navigation link is selected.
+    navItems.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+        navToggle.setAttribute("aria-label", "Open navigation menu");
+        navToggle.textContent = "☰";
+      });
+    });
+
+    // Keep the underline on the section currently visible to the user.
+    function updateActiveNavigation() {
+      const activationLine = 150;
+      let currentSection = sections[0];
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= activationLine) {
+          currentSection = section;
+        } else {
+          break;
+        }
+      }
+
+      // At the very bottom of the page, keep the final section active.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        currentSection = sections[sections.length - 1];
+      }
+
+      navItems.forEach((link) => {
+        const isActive = link.getAttribute("href") === `#${currentSection.id}`;
+        link.classList.toggle("active", isActive);
+
+        if (isActive) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    let scrollTicking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!scrollTicking) {
+          window.requestAnimationFrame(() => {
+            updateActiveNavigation();
+            scrollTicking = false;
+          });
+          scrollTicking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("resize", updateActiveNavigation);
+    window.addEventListener("load", updateActiveNavigation);
+    updateActiveNavigation();
+  </script>
 
 </body>
 </html>
